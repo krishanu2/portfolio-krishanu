@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import FadeUp from './FadeUp'
 import Panel from './Panel'
+import ChapterMarker from './ChapterMarker'
 
 const LINKS = [
   { label: 'LinkedIn', value: 'linkedin.com/in/krishanu-mahapatra', href: 'https://www.linkedin.com/in/krishanu-mahapatra-11a927272/' },
@@ -20,15 +21,10 @@ const MANIFESTO = [
 export default function Contact() {
   return (
     <section className="max-w-[1100px] mx-auto px-6 py-28 md:py-40">
-      {/* Chapter marker */}
+      <ChapterMarker index="07" title="Touchdown · Dawn" />
+
       <FadeUp>
-        <div className="flex items-center gap-3 mb-4">
-          <span className="h-px w-12" style={{ background: 'var(--accent-gold)' }} />
-          <span className="text-xs uppercase tracking-[0.25em]" style={{ color: 'var(--accent-gold)' }}>
-            07 — Touchdown · Dawn
-          </span>
-        </div>
-        <h2 className="font-display uppercase text-[40px] md:text-[56px]" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="type-h2 uppercase" style={{ color: 'var(--text-primary)' }}>
           Let's Talk
         </h2>
         <p className="mt-3 max-w-xl text-base md:text-lg" style={{ color: 'var(--text-muted)' }}>

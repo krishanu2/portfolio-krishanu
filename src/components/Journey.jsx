@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import ChapterMarker from './ChapterMarker'
 
 const TOTAL_DAYS = 90
 const CURRENT_DAY = 42
@@ -37,19 +38,7 @@ export default function Journey() {
 
   return (
     <section className="max-w-[1100px] mx-auto px-6 py-28 md:py-36 overflow-hidden">
-      {/* Chapter marker */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="flex items-center gap-3 mb-4"
-      >
-        <span className="h-px w-12" style={{ background: 'var(--accent-gold)' }} />
-        <span className="text-xs uppercase tracking-[0.25em]" style={{ color: 'var(--accent-gold)' }}>
-          04 — The Reset
-        </span>
-      </motion.div>
+      <ChapterMarker index="04" title="The Reset" />
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -57,7 +46,7 @@ export default function Journey() {
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.05 }}
       >
-        <h2 className="font-display uppercase text-[40px] md:text-[56px]" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="type-h2 uppercase" style={{ color: 'var(--text-primary)' }}>
           Day {CURRENT_DAY} of {TOTAL_DAYS}
         </h2>
         <p className="mt-3 max-w-2xl text-base md:text-lg" style={{ color: 'var(--text-muted)' }}>

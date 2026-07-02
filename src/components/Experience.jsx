@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import Panel from './Panel'
+import ChapterMarker from './ChapterMarker'
 import MiniScene from './MiniScene'
 import WashingMachine from '../scene/mini/WashingMachine'
 import CabsRoad from '../scene/mini/CabsRoad'
@@ -127,19 +128,7 @@ const cardVariant = {
 export default function Experience() {
   return (
     <section className="max-w-[1100px] mx-auto px-6 py-28 md:py-40">
-      {/* Chapter marker */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="flex items-center gap-3 mb-4"
-      >
-        <span className="h-px w-12" style={{ background: 'var(--accent-gold)' }} />
-        <span className="text-xs uppercase tracking-[0.25em]" style={{ color: 'var(--accent-gold)' }}>
-          02 — Flight Log
-        </span>
-      </motion.div>
+      <ChapterMarker index="02" title="Flight Log" />
 
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -147,7 +136,7 @@ export default function Experience() {
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.05 }}
       >
-        <h2 className="font-display uppercase text-[40px] md:text-[56px]" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="type-h2 uppercase" style={{ color: 'var(--text-primary)' }}>
           Experience
         </h2>
         <p className="mt-3 max-w-xl text-base md:text-lg" style={{ color: 'var(--text-muted)' }}>
@@ -266,7 +255,7 @@ export default function Experience() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3 flex-wrap">
                       <h3
-                        className="font-display uppercase text-2xl md:text-3xl leading-none"
+                        className="type-h3 uppercase"
                         style={{ color: 'var(--text-primary)' }}
                       >
                         {exp.company}

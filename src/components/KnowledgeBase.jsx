@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import FadeUp from './FadeUp'
 import Panel from './Panel'
+import ChapterMarker from './ChapterMarker'
 
 const CERTIFICATIONS = [
   { name: 'IBM Product Management Professional Certificate', issuer: 'IBM / Coursera', year: '2024' },
@@ -49,22 +50,10 @@ function Tag({ label, accent }) {
 export default function KnowledgeBase() {
   return (
     <section className="max-w-[1100px] mx-auto px-6 py-28 md:py-36">
-      {/* Chapter marker */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="flex items-center gap-3 mb-4"
-      >
-        <span className="h-px w-12" style={{ background: 'var(--accent-gold)' }} />
-        <span className="text-xs uppercase tracking-[0.25em]" style={{ color: 'var(--accent-gold)' }}>
-          06 — Knowledge Base
-        </span>
-      </motion.div>
+      <ChapterMarker index="06" title="Knowledge Base" />
 
       <FadeUp>
-        <h2 className="font-display uppercase text-[40px] md:text-[56px]" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="type-h2 uppercase" style={{ color: 'var(--text-primary)' }}>
           What I Know
         </h2>
         <p className="mt-3 max-w-xl text-base md:text-lg" style={{ color: 'var(--text-muted)' }}>

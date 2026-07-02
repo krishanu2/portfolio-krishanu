@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import FadeUp from './FadeUp'
 import Panel from './Panel'
+import ChapterMarker from './ChapterMarker'
 
 const PROJECTS = [
   {
@@ -91,7 +92,7 @@ function ProjectCard({ p, i }) {
         <Panel className="h-full p-6 flex flex-col">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="font-display uppercase text-xl md:text-2xl" style={{ color: 'var(--text-primary)' }}>
+              <h3 className="type-h3 uppercase" style={{ color: 'var(--text-primary)' }}>
                 {p.name}
               </h3>
               <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{p.tag}</span>
@@ -168,22 +169,10 @@ function ProjectCard({ p, i }) {
 export default function ProductLab() {
   return (
     <section className="max-w-[1100px] mx-auto px-6 py-28 md:py-36">
-      {/* Chapter marker */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="flex items-center gap-3 mb-4"
-      >
-        <span className="h-px w-12" style={{ background: 'var(--accent-gold)' }} />
-        <span className="text-xs uppercase tracking-[0.25em]" style={{ color: 'var(--accent-gold)' }}>
-          05 — Product Lab
-        </span>
-      </motion.div>
+      <ChapterMarker index="05" title="Product Lab" />
 
       <FadeUp>
-        <h2 className="font-display uppercase text-[40px] md:text-[56px]" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="type-h2 uppercase" style={{ color: 'var(--text-primary)' }}>
           What I Build
         </h2>
         <p className="mt-3 max-w-xl text-base md:text-lg" style={{ color: 'var(--text-muted)' }}>

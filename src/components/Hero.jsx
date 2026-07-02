@@ -103,7 +103,7 @@ export default function Hero() {
 
           {/* Name split-text */}
           <h1
-            className="font-display uppercase leading-[0.9] text-[52px] sm:text-[72px] md:text-[92px] lg:text-[112px]"
+            className="type-hero uppercase"
             style={{ color: 'var(--text-primary)', perspective: '600px' }}
           >
             <SplitLine text={LINE1} startDelay={0.45} />

@@ -29,6 +29,32 @@ body {
   letter-spacing: 0.02em;
 }
 
+/* Fluid display type scale — replaces stepped Tailwind breakpoint stacks
+   (text-[52px] sm:text-[72px] md:...) with a continuous clamp() curve, so
+   headings resize smoothly with viewport width instead of jumping at
+   breakpoints. Kept separate from .font-display (which stays loosely
+   tracked, 0.02em) because these carry their own tight negative tracking —
+   appropriate for large display headings, wrong for the small-caps HUD
+   labels/metric numbers that also use .font-display. */
+.type-hero {
+  font-family: "Bebas Neue", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  font-size: clamp(3.25rem, 1.1rem + 9.3vw, 7rem);
+}
+.type-h2 {
+  font-family: "Bebas Neue", "Inter", sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+  font-size: clamp(2.5rem, 1.9rem + 2.5vw, 3.5rem);
+}
+.type-h3 {
+  font-family: "Bebas Neue", "Inter", sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-size: clamp(1.25rem, 0.9rem + 1.5vw, 1.875rem);
+}
+
 main h1,
 main h2,
 main h3,
