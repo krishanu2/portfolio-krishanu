@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import FadeUp from './FadeUp'
 import Panel from './Panel'
 import ChapterMarker from './ChapterMarker'
+import UnderlineLink from './UnderlineLink'
 
 const PROJECTS = [
   {
@@ -146,16 +147,9 @@ function ProjectCard({ p, i }) {
                   <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                     {p.detail}
                   </p>
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 text-xs"
-                    style={{ color: 'var(--accent-gold)' }}
-                    data-cursor-hover
-                  >
+                  <UnderlineLink href={p.link} className="mt-2 text-xs">
                     View on GitHub →
-                  </a>
+                  </UnderlineLink>
                 </motion.div>
               )}
             </AnimatePresence>
