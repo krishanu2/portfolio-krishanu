@@ -1,6 +1,7 @@
 import NightFlightController from './components/NightFlightController'
 import SceneCanvas from './scene/SceneCanvas'
 import CustomCursor from './components/CustomCursor'
+import FlightHUD from './components/FlightHUD'
 import Hero from './components/Hero'
 import About from './components/About'
 import Experience from './components/Experience'
@@ -16,6 +17,7 @@ function App() {
       <NightFlightController />
       <SceneCanvas />
       <CustomCursor />
+      <FlightHUD />
       <main className="relative z-10">
         <Hero />
         <About />

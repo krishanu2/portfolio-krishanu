@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import Panel from './Panel'
 import ChapterMarker from './ChapterMarker'
+import SplitText from './SplitText'
 
 const BLOCKS = [
   {
@@ -55,8 +56,8 @@ export default function About() {
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.05 }}
       >
-        <h2 className="type-h2 uppercase" style={{ color: 'var(--text-primary)' }}>
-          Who I Am
+        <h2 className="type-h2 uppercase" style={{ color: 'var(--text-primary)', perspective: '600px' }}>
+          <SplitText text="Who I Am" trigger="inView" />
         </h2>
         <p className="mt-3 max-w-2xl text-base md:text-lg" style={{ color: 'var(--text-muted)' }}>
           I learn by building. Every framework I pick up gets tested on something real before I call it

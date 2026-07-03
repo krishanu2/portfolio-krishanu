@@ -1,33 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { scrollState } from '../utils/scrollProgress'
+import SplitText from './SplitText'
 
 const TYPEWRITER = 'Product Management · Startups · Building in public'
 const LINE1 = 'KRISHANU'
 const LINE2 = 'MAHAPATRA'
-
-function Letter({ char, delay }) {
-  return (
-    <motion.span
-      initial={{ opacity: 0, y: 72, rotateX: -18 }}
-      animate={{ opacity: 1, y: 0, rotateX: 0 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      style={{ display: 'inline-block', transformOrigin: 'bottom' }}
-    >
-      {char}
-    </motion.span>
-  )
-}
-
-function SplitLine({ text, startDelay }) {
-  return (
-    <span>
-      {text.split('').map((c, i) => (
-        <Letter key={i} char={c} delay={startDelay + i * 0.038} />
-      ))}
-    </span>
-  )
-}
 
 export default function Hero() {
   const altRef = useRef(null)
@@ -106,9 +84,9 @@ export default function Hero() {
             className="type-hero uppercase"
             style={{ color: 'var(--text-primary)', perspective: '600px' }}
           >
-            <SplitLine text={LINE1} startDelay={0.45} />
+            <SplitText text={LINE1} trigger="mount" startDelay={0.45} />
             <br />
-            <SplitLine text={LINE2} startDelay={0.75} />
+            <SplitText text={LINE2} trigger="mount" startDelay={0.75} />
           </h1>
 
           {/* Tagline */}
