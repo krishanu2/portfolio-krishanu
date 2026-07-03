@@ -56,13 +56,14 @@ export default function StadiumCrowd() {
     <>
       <ambientLight intensity={0.18} />
 
-      {/* Playing field */}
-      <mesh position={[0, -0.58, -0.04]}>
-        <ellipseGeometry args={[0.88, 0.3, 48]} />
+      {/* Playing field — CircleGeometry scaled on Y to fake an ellipse
+          (there's no such thing as EllipseGeometry in three.js) */}
+      <mesh position={[0, -0.58, -0.04]} scale={[1, 0.3 / 0.88, 1]}>
+        <circleGeometry args={[0.88, 48]} />
         <meshBasicMaterial color="#0c3515" />
       </mesh>
-      <mesh position={[0, -0.58, -0.03]}>
-        <ellipseGeometry args={[0.82, 0.24, 48]} />
+      <mesh position={[0, -0.58, -0.03]} scale={[1, 0.24 / 0.82, 1]}>
+        <circleGeometry args={[0.82, 48]} />
         <meshBasicMaterial color="#0f4020" />
       </mesh>
       {/* Field center circle */}

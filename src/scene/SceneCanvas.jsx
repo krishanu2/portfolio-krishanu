@@ -1,6 +1,7 @@
 import { Suspense, useMemo } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { deviceProfile } from '../utils/scrollProgress'
+import CanvasErrorBoundary from '../components/CanvasErrorBoundary'
 import CameraRig from './CameraRig'
 import Sky from './Sky'
 import Stars from './Stars'
@@ -33,23 +34,33 @@ export default function SceneCanvas() {
     )
   }
 
+  const gradientFallback = (
+    <div
+      className="fixed inset-0 -z-10"
+      style={{ background: 'linear-gradient(to bottom, var(--bg-primary), var(--bg-surface))' }}
+      aria-hidden="true"
+    />
+  )
+
   return (
     <div className="fixed inset-0 -z-10" aria-hidden="true">
-      <Canvas
-        dpr={deviceProfile.lowPower ? [1, 1.2] : [1, 2]}
-        camera={{ fov: 55, near: 0.5, far: 1200, position: [0, 42, 70] }}
-        gl={{ antialias: !deviceProfile.lowPower }}
-      >
-        <Suspense fallback={null}>
-          <Sky />
-          <Stars />
-          <Sun />
-          <Lights />
-          <FogController />
-          <CityScene />
-          <CameraRig />
-        </Suspense>
-      </Canvas>
+      <CanvasErrorBoundary fallback={gradientFallback}>
+        <Canvas
+          dpr={deviceProfile.lowPower ? [1, 1.2] : [1, 2]}
+          camera={{ fov: 55, near: 0.5, far: 1200, position: [0, 42, 70] }}
+          gl={{ antialias: !deviceProfile.lowPower }}
+        >
+          <Suspense fallback={null}>
+            <Sky />
+            <Stars />
+            <Sun />
+            <Lights />
+            <FogController />
+            <CityScene />
+            <CameraRig />
+          </Suspense>
+        </Canvas>
+      </CanvasErrorBoundary>
     </div>
   )
 }
